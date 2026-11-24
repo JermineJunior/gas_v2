@@ -586,7 +586,8 @@ class ReportController extends Controller
      * التقرير المتكامل: قراءات العدادات + إجمالي المصروفات + إجمالي التوريدات + رصيد الأبر.
      * كل الأقسام تُصفّى بنفس قواعد الصلاحيات (resolveStationIds) وتُصفّى بالتاريخ.
      * قائمة القراءات مُرقّمة لتجنب جلب آلاف الصفوف مرة واحدة؛ روابط الصفحات تحمل
-     * الفلاتر عبر $appends (لذلك المسار يقبل GET و POST). المصروفات والتوريدات إجمالي فقط.
+     * الفلاتر عبر $appends (لذلك المسار يقبل GET و POST). المصروفات والتوريدات إجمالي فقط،
+     * والمتبقي مبسّط على مستوى الفترة = المبيعات − المصروفات − التوريدات.
      */
 
     public function complete_report_result(Request $request)
@@ -654,12 +655,8 @@ class ReportController extends Controller
         $depositsTotal = (float) DepositDetail::whereIn('deposit_id', (clone $depositsQuery)->pluck('id'))
             ->sum('deposit_amount');
 
-        // المتبقي يُؤخذ من آخر توريد داخل الفترة (الأحدث تاريخًا ثم الأحدث إدخالًا)
-        $lastDeposit = (clone $depositsQuery)
-            ->withSum('deposit_details as deposited_sum', 'deposit_amount')
-            ->orderByDesc('date')
-            ->orderByDesc('id')
-            ->first();
+        // المتبقي المبسّط على مستوى الفترة: المبيعات − المصروفات − التوريدات
+        $remaining = $readingsTotal - $expensesTotal - $depositsTotal;
 
         // 4) رصيد الأبار — الرصيد الحالي للمحطات المختارة (لا يُقيَّد بالتاريخ)
         $stocks = Stock::whereIn('station_id', $stationIds)
@@ -684,8 +681,7 @@ class ReportController extends Controller
             'pendingReadingsCount'=> $pendingReadingsCount,
             'expensesTotal'       => $expensesTotal,
             'depositsTotal'       => $depositsTotal,
-            'lastDeposit'         => $lastDeposit,
-            'remaining'           => $lastDeposit?->remaining,
+            'remaining'           => $remaining,
             'stocks'              => $stocks,
             'stocksByType'        => $stocksByType,
             'stockTotals'         => $stockTotals,

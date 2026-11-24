@@ -67,7 +67,7 @@
         </div>
 
         <!-- معلومات البحث -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-[#F7ECEE] p-4 rounded-lg print-inline">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-primary-soft p-4 rounded-lg print-inline">
             <div>
                 <span class="block text-sm text-gray-600">المحطة:</span>
                 <p class="font-semibold">{{ $station->name ?? 'كل المحطات' }}</p>
@@ -86,31 +86,32 @@
             </div>
         </div>
 
-        <!-- ملخص علوي -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
-                <span class="block text-sm text-gray-600">إجمالي المبيعات (بدون المعلقة)</span>
-                <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($readingsTotal) }} جنيه</p>
-                @if ($pendingReadingsCount > 0)
-                    <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">
-                        {{ $pendingReadingsCount }} قراءة بانتظار الموافقة غير محتسبة
-                    </span>
-                @endif
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
-                <span class="block text-sm text-gray-600">إجمالي المصروفات</span>
-                <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($expensesTotal) }} جنيه</p>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
-                <span class="block text-sm text-gray-600">إجمالي التوريدات</span>
-                <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($depositsTotal) }} جنيه</p>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
-                <span class="block text-sm text-gray-600">المتبقي (آخر توريد في الفترة)</span>
-                <p class="text-xl font-bold text-primary-strong mt-1">
-                    {{ $lastDeposit ? formatNumber($remaining) : '-' }}
-                    @if ($lastDeposit) جنيه @endif
-                </p>
+        <!-- ملخص علوي — النشاط خلال الفترة -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold text-gray-700 mb-1">النشاط خلال الفترة</h3>
+            <p class="text-xs text-gray-500 mb-3">أرقام النشاط مبنية على تواريخ الفترة وقد لا تساوي أرصدة الدفتر</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
+                    <span class="block text-sm text-gray-600">إجمالي المبيعات (بدون المعلقة)</span>
+                    <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($readingsTotal) }} جنيه</p>
+                    @if ($pendingReadingsCount > 0)
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">
+                            {{ $pendingReadingsCount }} قراءة بانتظار الموافقة غير محتسبة
+                        </span>
+                    @endif
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
+                    <span class="block text-sm text-gray-600">إجمالي المصروفات</span>
+                    <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($expensesTotal) }} جنيه</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
+                    <span class="block text-sm text-gray-600">إجمالي التوريدات</span>
+                    <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($depositsTotal) }} جنيه</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg shadow text-center">
+                    <span class="block text-sm text-gray-600">المتبقي (المبيعات − المصروفات − التوريدات)</span>
+                    <p class="text-xl font-bold text-primary-strong mt-1">{{ formatNumber($remaining) }}</p>
+                </div>
             </div>
         </div>
 
