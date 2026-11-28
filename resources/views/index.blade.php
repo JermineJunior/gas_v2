@@ -163,6 +163,8 @@
             const stationName = document.getElementById('stationName');
 
             const storeUrl = "{{ route('station.store') }}";
+            const verifyUrl = "{{ route('stations.verify_code') }}";
+            const csrfToken = stationForm.querySelector('input[name="_token"]').value;
             const updateUrlTemplate = "{{ url('station') }}/";
 
             function openAddModal() {
@@ -175,7 +177,39 @@
                 modal.classList.remove('hidden');
             }
 
-            if (openModalBtn) openModalBtn.addEventListener('click', openAddModal);
+            if (openModalBtn) openModalBtn.addEventListener('click', function () {
+                Swal.fire({
+                    title: 'أدخل كود التفعيل',
+                    input: 'text',
+                    inputPlaceholder: 'اكتب الكود هنا',
+                    inputAttributes: {
+                        autocomplete: 'off'
+                    },
+                    showCancelButton: true,
+                    confirmButtonText: 'تأكيد',
+                    cancelButtonText: 'إلغاء'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
+
+                    fetch(verifyUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken
+                        },
+                        body: JSON.stringify({ code: result.value })
+                    }).then(response => {
+                        if (!response.ok) throw new Error('invalid');
+                        openAddModal();
+                    }).catch(() => {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'الكود غير صحيح أو مستخدم'
+                        });
+                    });
+                });
+            });
             if (closeModalBtn) closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
             window.addEventListener('click', (e) => {
                 if (e.target === modal) modal.classList.add('hidden');

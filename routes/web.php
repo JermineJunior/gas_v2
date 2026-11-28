@@ -35,6 +35,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     // === Station Hub ===
     Route::get('stations/{station}/hub', [StationHubController::class, 'show'])->name('stations.hub');
+    Route::post('stations/verify-code', [StationController::class, 'verifyCode'])->name('stations.verify_code')->middleware('can:stations.create');
     Route::post('/', [StationController::class, 'store'])->name('station.store');
     Route::put('station/{station}', [StationController::class, 'update'])->name('station.update');
     Route::delete('station/{station}', [StationController::class, 'destroy'])->name('station.destroy');
