@@ -63,7 +63,7 @@
                             <select name="employee_id" id="employee_id">
                                 <option value="">قم باختيار الموظف</option>
                                 @foreach ($employees as $employee)
-                                    <option @selected($employee->id == $machine_detail->station_id) value="{{ $employee->id }}">
+                                    <option @selected($employee->id == $machine_detail->employee_id) value="{{ $employee->id }}">
                                         {{ $employee->name }}</option>
                                 @endforeach
                             </select>
@@ -221,7 +221,7 @@
 
                 <!-- العملية (مخفي) -->
                 <input type="hidden" name="station_id" id="stationId"
-                    value="{{ $machine_details->station_id ?? '' }}">
+                    value="{{ $machine_detail->station_id ?? '' }}">
                 <input type="hidden" name="machine_id" id="machineId"
                     class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
 
