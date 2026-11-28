@@ -13,7 +13,7 @@ class StationTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $names = ['محطة العطا', 'محطة وادي السندس'];
+        $names = ['محطة اختبار'];
         foreach ($names as $name) {
             Station::create([
                 'name' => $name
