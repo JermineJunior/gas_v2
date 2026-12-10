@@ -40,6 +40,29 @@ class LoginController extends Controller
         $this->middleware('auth')->only('logout');
     }
 
+    protected function redirectTo()
+    {
+        if (module_enabled('stations')) {
+            return route('station.index', absolute: false);
+        }
+
+        $map = [
+            'users' => 'user.index',
+            'clients' => 'client.index',
+            'suppliers' => 'supplier.index',
+            'reports' => 'reports.deposit_detail',
+            'warehouses' => 'warehouses.index',
+        ];
+
+        foreach ($map as $module => $route) {
+            if (module_enabled($module)) {
+                return route($route, absolute: false);
+            }
+        }
+
+        return $this->redirectTo;
+    }
+
     protected function authenticated(Request $request, $user)
     {
         if($user->type == 3){

@@ -18,6 +18,9 @@ class RolePermissionSeeder extends Seeder
         $configPermissions = [];
         $permissions = config('permissions');
         foreach ($permissions as $group => $perms) {
+            if (! module_enabled($group) && ! in_array('all', config('modules.enabled', ['all']), true)) {
+                continue;
+            }
             foreach ($perms as $key => $label) {
                 $configPermissions[] = $key;
             }
@@ -28,6 +31,9 @@ class RolePermissionSeeder extends Seeder
 
         // Create permissions from config
         foreach ($permissions as $group => $perms) {
+            if (! in_array('all', config('modules.enabled', ['all']), true) && ! module_enabled($group)) {
+                continue;
+            }
             foreach ($perms as $key => $label) {
                 Permission::firstOrCreate(['name' => $key]);
             }

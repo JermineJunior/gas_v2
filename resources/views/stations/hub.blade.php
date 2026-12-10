@@ -80,45 +80,60 @@
                 </a>
 
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400">إعدادات المحطة</p>
+                @if(module_enabled('stations'))
                 @canany(['stocks.create', 'machines.create'])
                     <a href="{{ route('station_setup.index', $station->id) }}" class="hub-sublink">تهيئة المحطة</a>
                 @endcanany
+                @endif
+                @if(module_enabled('stocks'))
                 @can('stocks.view')
                     <a href="{{ route('stock.index', $station->id) }}" class="hub-sublink">قائمة الآبار</a>
                 @endcan
+                @endif
+                @if(module_enabled('employees'))
                 @can('employees.view')
                     <a href="{{ route('employee.index', $station->id) }}" class="hub-sublink">قائمة الموظفين</a>
                 @endcan
+                @endif
 
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400">العمليات</p>
+                @if(module_enabled('machines'))
                 @can('machine_details.create')
                     <a href="{{ route('machine_detail.create', $station->id) }}" class="hub-sublink">تسجيل العدادات</a>
                 @endcan
                 @can('machine_details.view')
                     <a href="{{ route('machine_detail.index', $station->id) }}" class="hub-sublink">قائمة العدادات</a>
                 @endcan
+                @endif
+                @if(module_enabled('tunckers'))
                 @can('tunckers.create')
                     <a href="{{ route('tuncker.create', $station->id) }}" class="hub-sublink">تسجيل تنكر</a>
                 @endcan
                 @can('tunckers.view')
                     <a href="{{ route('tuncker.index', $station->id) }}" class="hub-sublink">قائمة التناكر</a>
                 @endcan
+                @endif
 
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400">التوريدات</p>
+                @if(module_enabled('deposits'))
                 @can('deposit_details.create')
                     <a href="{{ route('deposit_detail.create', $station->id) }}" class="hub-sublink">تسجيل التوريدات</a>
                 @endcan
                 @can('deposit_details.view')
                     <a href="{{ route('deposit_detail.index', $station->id) }}" class="hub-sublink">قائمة التوريدات</a>
                 @endcan
+                @endif
 
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400">المصروفات</p>
+                @if(module_enabled('expenses'))
                 @can('expenses.create')
                     <a href="{{ route('expense.create', $station->id) }}" class="hub-sublink">تسجيل المصروفات</a>
                 @endcan
                 @can('expenses.view')
                     <a href="{{ route('expense.index', $station->id) }}" class="hub-sublink">قائمة المصروفات</a>
                 @endcan
+                @endif
+                @if(module_enabled('reports'))
                 @canany(['reports.stations_summary','reports.stations_details'])
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400"> مبيعات المحطة </p>
                   @can('reports.stations_summary')
@@ -128,6 +143,7 @@
                         <a href="{{ route('reports.stations_details') }}" class="hub-sublink">تفاصيل مبيعات المحطات</a>
                     @endcan
                     @endcanany
+                @endif
                 {{--
                 <p class="px-3 pt-3 pb-1 text-xs font-bold text-gray-400">الحسابات</p>
                  @can('clients.view')
@@ -140,34 +156,41 @@
                 style="scrollbar-width: thin;">
                 <a href="{{ route('stations.hub', $station->id) }}"
                     class="shrink-0 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-strong text-white">نظرة عامة</a>
+                @if(module_enabled('machines'))
                 @can('machine_details.create')
                     <a href="{{ route('machine_detail.create', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">تسجيل العدادات</a>
                 @endcan
                 @can('machine_details.view')
                     <a href="{{ route('machine_detail.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">قائمة العدادات</a>
                 @endcan
+                @endif
+                @if(module_enabled('tunckers'))
                 @can('tunckers.create')
                     <a href="{{ route('tuncker.create', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">تسجيل تنكر</a>
                 @endcan
                 @can('tunckers.view')
                     <a href="{{ route('tuncker.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">التناكر</a>
                 @endcan
+                @endif
+                @if(module_enabled('deposits'))
                 @can('deposit_details.create')
                     <a href="{{ route('deposit_detail.create', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">توريدات</a>
                 @endcan
                 @can('deposit_details.view')
                     <a href="{{ route('deposit_detail.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">قائمة التوريدات</a>
                 @endcan
+                @endif
+                @if(module_enabled('expenses'))
                 @can('expenses.create')
                     <a href="{{ route('expense.create', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">مصروفات</a>
                 @endcan
                 @can('expenses.view')
                     <a href="{{ route('expense.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">قائمة المصروفات</a>
                 @endcan
+                @endif
                 {{-- @can('clients.view')
                     <a href="{{ route('client.station', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">الحسابات</a>
                 @endcan --}}
-                @can('stock.index')
                     <a href="{{ route('stock.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">الآبار</a>
                 @endcan
                 @canany(['stocks.create', 'machines.create'])

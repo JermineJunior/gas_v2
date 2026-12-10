@@ -151,23 +151,36 @@
 
         <!-- روابط -->
         <div class="hidden md:flex items-center gap-6">
+            @if(module_enabled('stations'))
             <a href="{{ route('station.index') }}" class="nav-link {{ $isHome ? 'active' : '' }}">الرئيسية</a>
+            @endif
+            @if(module_enabled('machines'))
             @can('machine_details.approve')
                 <a href="{{ route('machine_details.pending') }}" class="nav-link">اعتماد القراءات</a>
             @endcan
+            @endif
+            @if(module_enabled('users'))
             @if (auth()->user()->hasPermissionTo('users.view'))
                 <a href="{{ route('user.index') }}" class="nav-link {{ $isUsers ? 'active' : '' }}">المستخدمين</a>
             @endif
+            @endif
+            @if(module_enabled('suppliers'))
             @if (auth()->user()->hasPermissionTo('suppliers.view'))
                 <a href="{{ route('supplier.index') }}" class="nav-link {{ $isSuppliers ? 'active' : '' }}">الموردين</a>
             @endif
+            @endif
+            @if(module_enabled('prices'))
             @if (auth()->user()->hasPermissionTo('prices.manage'))
                 <a href="{{ route('price.create') }}" class="nav-link {{ $isPrice ? 'active' : '' }}">الاسعار</a>
             @endif
+            @endif
+            @if(module_enabled('clients'))
             @can('clients.view')
                 <a href="{{ route('client.index') }}" class="nav-link {{ $isAccounts ? 'active' : '' }}">الحسابات</a>
             @endcan
+            @endif
 
+            @if(module_enabled('warehouses'))
             @canany(['warehouses.view', 'warehouse_withdrawals.view', 'warehouse_transactions.view', 'warehouse_transfers.view', 'reports.warehouse', 'warehouse_reports.withdrawals', 'warehouse_reports.additions', 'warehouse_reports.transfers', 'warehouse_reports.summary', 'warehouse_reports.consumption'])
             <div x-data="{ open: false }" class="nav-dropdown {{ $isWarehouses ? 'active' : '' }}">
                 <button @click="open = !open" class="flex items-center gap-1 focus:outline-none">
@@ -216,7 +229,9 @@
                 </div>
             </div>
             @endcanany
+            @endif
 
+@if(module_enabled('reports'))
 @canany(['reports.debt', 'reports.tuncker', 'reports.machine_detail', 'reports.deposit_detail', 'reports.supplier', 'reports.machine_report', 'reports.machine_report_time', 'reports.stock_general', 'reports.stock_movement', 'reports.employee_account', 'reports.expense_list', 'reports.expense_summary', 'reports.stations_summary', 'reports.stations_details', 'reports.complete'])
             <div x-data="{ open: false }" class="nav-dropdown {{ $isReports ? 'active' : '' }}">
                 <button @click="open = !open" class="flex items-center gap-1 focus:outline-none">
@@ -272,6 +287,7 @@
                 </div>
             </div>
             @endcanany
+@endif
             </div><!-- /روابط -->
 
         <!-- زر تسجيل الخروج خفيف -->
@@ -295,24 +311,37 @@
 
     <!-- قائمة الموبايل -->
     <div id="mobileMenu" class="md:hidden hidden bg-white rounded-lg shadow mt-2 p-4 space-y-3">
+        @if(module_enabled('stations'))
         <a href="{{ route('station.index') }}" class="mobile-link {{ $isHome ? 'active' : '' }}">الرئيسية</a>
+        @endif
+        @if(module_enabled('machines'))
         @can('machine_details.approve')
             <a href="{{ route('machine_details.pending') }}" class="mobile-link">اعتماد القراءات</a>
         @endcan
+        @endif
+        @if(module_enabled('users'))
         @if (auth()->user()->hasPermissionTo('users.view'))
             <a href="{{ route('user.index') }}" class="mobile-link {{ $isUsers ? 'active' : '' }}">المستخدمين</a>
         @endif
+        @endif
+        @if(module_enabled('suppliers'))
         @if (auth()->user()->hasPermissionTo('suppliers.view'))
             <a href="{{ route('supplier.index') }}" class="mobile-link {{ $isSuppliers ? 'active' : '' }}">الموردين</a>
         @endif
+        @endif
+        @if(module_enabled('prices'))
         @if (auth()->user()->hasPermissionTo('prices.manage'))
             <a href="{{ route('price.create') }}" class="mobile-link {{ $isPrice ? 'active' : '' }}">تغيير الاسعار</a>
         @endif
+        @endif
+        @if(module_enabled('clients'))
         @can('clients.view')
             <a href="{{ route('client.index') }}" class="mobile-link {{ $isAccounts ? 'active' : '' }}">ادراة الحسابات</a>
         @endcan
+        @endif
 
         <!-- Dropdown للمستودعات -->
+        @if(module_enabled('warehouses'))
         @canany(['warehouses.view', 'warehouse_withdrawals.view', 'warehouse_transactions.view', 'warehouse_transfers.view', 'reports.warehouse', 'warehouse_reports.withdrawals', 'warehouse_reports.additions', 'warehouse_reports.transfers', 'warehouse_reports.summary', 'warehouse_reports.consumption'])
         <div x-data="{ open: false }" class="border rounded-lg">
             <button @click="open = !open" class="w-full flex items-center justify-between mobile-link px-4 py-2">
@@ -362,8 +391,10 @@
             </div>
         </div>
         @endcanany
+        @endif
 
         <!-- Dropdown للتقارير -->
+        @if(module_enabled('reports'))
         @canany(['reports.debt', 'reports.tuncker', 'reports.machine_detail', 'reports.deposit_detail', 'reports.supplier', 'reports.machine_report', 'reports.machine_report_time', 'reports.stock_general', 'reports.stock_movement', 'reports.employee_account', 'reports.expense_list', 'reports.expense_summary', 'reports.complete'])
         <div x-data="{ open: false }" class="border rounded-lg">
             <button @click="open = !open" class="w-full flex items-center justify-between mobile-link px-4 py-2">
@@ -417,6 +448,7 @@
             </div>
         </div>
         @endcanany
+        @endif
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button class="w-full text-left mobile-logout-btn px-3 py-2 rounded-lg" type="submit">
