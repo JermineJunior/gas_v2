@@ -16,3 +16,19 @@ if (! function_exists('module_enabled')) {
         return in_array('all', $enabled, true) || in_array($name, $enabled, true);
     }
 }
+
+if (! function_exists('module_can')) {
+    function module_can(string $permission): bool
+    {
+        $user = auth()->user();
+        if (! $user) {
+            return false;
+        }
+
+        try {
+            return $user->can($permission);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+}

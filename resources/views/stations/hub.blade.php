@@ -191,14 +191,21 @@
                 {{-- @can('clients.view')
                     <a href="{{ route('client.station', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">الحسابات</a>
                 @endcan --}}
+                @if(module_enabled('stocks'))
+                @can('stocks.view')
                     <a href="{{ route('stock.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">الآبار</a>
                 @endcan
+                @endif
+                @if(module_enabled('stations'))
                 @canany(['stocks.create', 'machines.create'])
                     <a href="{{ route('station_setup.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">تهيئة المحطة</a>
                 @endcanany
+                @endif
+                @if(module_enabled('employees'))
                 @can('employees.view')
                     <a href="{{ route('employee.index', $station->id) }}" class="shrink-0 px-4 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 whitespace-nowrap">الموظفون</a>
                 @endcan
+                @endif
             </nav>
         </aside>
 

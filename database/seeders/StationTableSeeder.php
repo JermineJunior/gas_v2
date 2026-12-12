@@ -15,7 +15,7 @@ class StationTableSeeder extends Seeder
     {
         $names = ['محطة اختبار'];
         foreach ($names as $name) {
-            Station::create([
+            Station::firstOrCreate([
                 'name' => $name
             ]);
         }

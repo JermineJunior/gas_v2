@@ -116,7 +116,7 @@ class RolePermissionSeeder extends Seeder
             'reports.expense_list',
             'reports.expense_summary',
         ];
-        $viewer->syncPermissions($viewerPermissions);
+        $viewer->syncPermissions(array_values(array_intersect($viewerPermissions, $configPermissions)));
 
         // Assign roles to existing users based on type
         User::all()->each(function ($user) {

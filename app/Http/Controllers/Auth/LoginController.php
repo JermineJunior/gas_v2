@@ -50,7 +50,8 @@ class LoginController extends Controller
             'users' => 'user.index',
             'clients' => 'client.index',
             'suppliers' => 'supplier.index',
-            'reports' => 'reports.deposit_detail',
+            'deposits' => 'reports.deposit_detail',
+            'reports' => 'reports.complete',
             'warehouses' => 'warehouses.index',
         ];
 

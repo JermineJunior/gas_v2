@@ -160,17 +160,17 @@
             @endcan
             @endif
             @if(module_enabled('users'))
-            @if (auth()->user()->hasPermissionTo('users.view'))
+            @if (module_can('users.view'))
                 <a href="{{ route('user.index') }}" class="nav-link {{ $isUsers ? 'active' : '' }}">المستخدمين</a>
             @endif
             @endif
             @if(module_enabled('suppliers'))
-            @if (auth()->user()->hasPermissionTo('suppliers.view'))
+            @if (module_can('suppliers.view'))
                 <a href="{{ route('supplier.index') }}" class="nav-link {{ $isSuppliers ? 'active' : '' }}">الموردين</a>
             @endif
             @endif
             @if(module_enabled('prices'))
-            @if (auth()->user()->hasPermissionTo('prices.manage'))
+            @if (module_can('prices.manage'))
                 <a href="{{ route('price.create') }}" class="nav-link {{ $isPrice ? 'active' : '' }}">الاسعار</a>
             @endif
             @endif
@@ -231,7 +231,7 @@
             @endcanany
             @endif
 
-@if(module_enabled('reports'))
+@if(module_enabled('reports') || module_enabled('clients') || module_enabled('deposits') || module_enabled('machines') || module_enabled('tunckers') || module_enabled('suppliers') || module_enabled('stocks') || module_enabled('employees') || module_enabled('expenses') || module_enabled('warehouses'))
 @canany(['reports.debt', 'reports.tuncker', 'reports.machine_detail', 'reports.deposit_detail', 'reports.supplier', 'reports.machine_report', 'reports.machine_report_time', 'reports.stock_general', 'reports.stock_movement', 'reports.employee_account', 'reports.expense_list', 'reports.expense_summary', 'reports.stations_summary', 'reports.stations_details', 'reports.complete'])
             <div x-data="{ open: false }" class="nav-dropdown {{ $isReports ? 'active' : '' }}">
                 <button @click="open = !open" class="flex items-center gap-1 focus:outline-none">
@@ -242,42 +242,60 @@
                 </button>
                 <div x-cloak x-show="open" @click.away="open = false"
                     class="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg py-2 z-50">
+                    @if(module_enabled('reports'))
                     @can('reports.complete')
                         <a href="{{ route('reports.complete') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التقرير المتكامل</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('clients'))
                     @can('reports.debt')
                         <a href="{{ route('reports.debt') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حسابات العملاء</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('tunckers'))
                     @can('reports.tuncker')
                         <a href="{{ route('reports.tuncker') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير التناكر</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('stocks'))
                     @can('reports.stock_general')
                         <a href="{{ route('reports.stock_general') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير البير</a>
                     @endcan
                     @can('reports.stock_movement')
                         <a href="{{ route('reports.stock_movement') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حركة البير</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('deposits'))
                      @can('reports.deposit_detail')
                          <a href="{{ route('reports.deposit_detail') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير التوريد</a>
                       @endcan
+                    @endif
+                    @if(module_enabled('employees'))
                     @can('reports.employee_account')
                         <a href="{{ route('reports.employee_account') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حساب الموظف</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('expenses'))
                     @can('reports.expense_list')
                         <a href="{{ route('reports.expense_list') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير المصروفات</a>
                     @endcan
                     @can('reports.expense_summary')
                         <a href="{{ route('reports.expense_summary') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">ملخص المصروفات</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('suppliers'))
                     @can('reports.supplier')
                         <a href="{{ route('reports.supplier') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير الموردين</a>
                     @endcan
+                    @endif
+                    @if(module_enabled('machines'))
                     @can('reports.machine_report')
                         <a href="{{ route('reports.machine_report') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير العدادات بالماكينات</a>
                     @endcan
                     @can('reports.machine_report_time')
                         <a href="{{ route('reports.machine_report_time') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير العدادات بالماكينات بالفترة</a>
                     @endcan
+                    @endif
                    {{--  @can('reports.stations_summary')
                         <a href="{{ route('reports.stations_summary') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">ملخص مبيعات المحطات</a>
                     @endcan
@@ -320,17 +338,17 @@
         @endcan
         @endif
         @if(module_enabled('users'))
-        @if (auth()->user()->hasPermissionTo('users.view'))
+        @if (module_can('users.view'))
             <a href="{{ route('user.index') }}" class="mobile-link {{ $isUsers ? 'active' : '' }}">المستخدمين</a>
         @endif
         @endif
         @if(module_enabled('suppliers'))
-        @if (auth()->user()->hasPermissionTo('suppliers.view'))
+        @if (module_can('suppliers.view'))
             <a href="{{ route('supplier.index') }}" class="mobile-link {{ $isSuppliers ? 'active' : '' }}">الموردين</a>
         @endif
         @endif
         @if(module_enabled('prices'))
-        @if (auth()->user()->hasPermissionTo('prices.manage'))
+        @if (module_can('prices.manage'))
             <a href="{{ route('price.create') }}" class="mobile-link {{ $isPrice ? 'active' : '' }}">تغيير الاسعار</a>
         @endif
         @endif
@@ -394,7 +412,7 @@
         @endif
 
         <!-- Dropdown للتقارير -->
-        @if(module_enabled('reports'))
+        @if(module_enabled('reports') || module_enabled('clients') || module_enabled('deposits') || module_enabled('machines') || module_enabled('tunckers') || module_enabled('suppliers') || module_enabled('stocks') || module_enabled('employees') || module_enabled('expenses'))
         @canany(['reports.debt', 'reports.tuncker', 'reports.machine_detail', 'reports.deposit_detail', 'reports.supplier', 'reports.machine_report', 'reports.machine_report_time', 'reports.stock_general', 'reports.stock_movement', 'reports.employee_account', 'reports.expense_list', 'reports.expense_summary', 'reports.complete'])
         <div x-data="{ open: false }" class="border rounded-lg">
             <button @click="open = !open" class="w-full flex items-center justify-between mobile-link px-4 py-2">
@@ -406,45 +424,65 @@
             </button>
 
             <div x-cloak x-show="open" class="mt-1 space-y-1 bg-gray-50 rounded-lg shadow-inner">
+                @if(module_enabled('reports'))
                 @can('reports.complete')
                     <a href="{{ route('reports.complete') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التقرير المتكامل</a>
                 @endcan
+                @endif
+                @if(module_enabled('clients'))
                 @can('reports.debt')
                     <a href="{{ route('reports.debt') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حسابات العملاء</a>
                 @endcan
+                @endif
+                @if(module_enabled('tunckers'))
                 @can('reports.tuncker')
                     <a href="{{ route('reports.tuncker') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير التناكر</a>
                 @endcan
+                @endif
+                @if(module_enabled('stocks'))
                 @can('reports.stock_general')
                     <a href="{{ route('reports.stock_general') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير البير</a>
                 @endcan
                 @can('reports.stock_movement')
                     <a href="{{ route('reports.stock_movement') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حركة البير</a>
                 @endcan
+                @endif
+                @if(module_enabled('machines'))
                 @can('reports.machine_detail')
                     <a href="{{ route('reports.machine_detail') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير العدادات</a>
                 @endcan
+                @endif
+                @if(module_enabled('deposits'))
                 @can('reports.deposit_detail')
                     <a href="{{ route('reports.deposit_detail') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير التوريد</a>
                 @endcan
+                @endif
+                @if(module_enabled('suppliers'))
                 @can('reports.supplier')
                     <a href="{{ route('reports.supplier') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير الموردين</a>
                 @endcan
+                @endif
+                @if(module_enabled('machines'))
                 @can('reports.machine_report')
                     <a href="{{ route('reports.machine_report') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير العدادات بالماكينات</a>
                 @endcan
                 @can('reports.machine_report_time')
                     <a href="{{ route('reports.machine_report_time') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير العدادات بالماكينات بالفترة</a>
                 @endcan
+                @endif
+                @if(module_enabled('employees'))
                 @can('reports.employee_account')
                     <a href="{{ route('reports.employee_account') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير حساب الموظف</a>
                 @endcan
+                @endif
+                @if(module_enabled('expenses'))
                 @can('reports.expense_list')
                     <a href="{{ route('reports.expense_list') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير المصروفات</a>
                 @endcan
                 @can('reports.expense_summary')
                     <a href="{{ route('reports.expense_summary') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">ملخص المصروفات</a>
                 @endcan
+                @endif
             </div>
         </div>
         @endcanany

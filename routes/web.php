@@ -55,32 +55,48 @@ Route::group(['middleware' => 'auth'], function () {
         Route::resource('roles', RoleController::class)->except(['show']);
     });
 
-    Route::middleware('module:reports')->group(function () {
+    Route::middleware('module:deposits')->group(function () {
         Route::get('report/deposit_detail', [ReportController::class, 'deposit_detail'])->name('reports.deposit_detail');
         Route::post('report/deposit_detail', [ReportController::class, 'deposit_detail_result'])->name('reports.deposit_detail.result');
+    });
+
+    Route::middleware('module:machines')->group(function () {
         Route::get('report/machine_detail', [ReportController::class, 'machine_detail'])->name('reports.machine_detail');
         Route::post('report/machine_detail', [ReportController::class, 'machine_detail_result'])->name('reports.machine_detail.result');
-        Route::get('/reports/tuncker', [ReportController::class, 'tuncker'])->name('reports.tuncker');
-        Route::post('report/tuncker', [ReportController::class, 'tuncker_result'])->name('reports.tuncker.result');
-        Route::get('/reports/supplier', [ReportController::class, 'supplier'])->name('reports.supplier');
-        Route::post('report/supplier', [ReportController::class, 'supplier_result'])->name('reports.supplier.result');
-        Route::get('/reports/debt', [ReportController::class, 'debt'])->name('reports.debt');
-        Route::post('report/debt', [ReportController::class, 'debt_result'])->name('reports.debt.result');
-
         Route::get('/reports/stock', [ReportController::class, 'machine_report'])->name('reports.machine_report');
         Route::post('report/stock', [ReportController::class, 'machine_report_result'])->name('reports.machine_report.result');
         Route::get('/reports/stock-time', [ReportController::class, 'machine_report_time'])->name('reports.machine_report_time');
         Route::post('report/stock-time', [ReportController::class, 'machine_report_time_result'])->name('reports.machine_report_time.result');
+    });
 
+    Route::middleware('module:tunckers')->group(function () {
+        Route::get('/reports/tuncker', [ReportController::class, 'tuncker'])->name('reports.tuncker');
+        Route::post('report/tuncker', [ReportController::class, 'tuncker_result'])->name('reports.tuncker.result');
+    });
+
+    Route::middleware('module:suppliers')->group(function () {
+        Route::get('/reports/supplier', [ReportController::class, 'supplier'])->name('reports.supplier');
+        Route::post('report/supplier', [ReportController::class, 'supplier_result'])->name('reports.supplier.result');
+    });
+
+    Route::middleware('module:clients')->group(function () {
+        Route::get('/reports/debt', [ReportController::class, 'debt'])->name('reports.debt');
+        Route::post('report/debt', [ReportController::class, 'debt_result'])->name('reports.debt.result');
+    });
+
+    Route::middleware('module:stocks')->group(function () {
         Route::get('/reports/stock-general', [ReportController::class, 'stock_report'])->name('reports.stock_general');
         Route::post('report/stock-general', [ReportController::class, 'stock_report_result'])->name('reports.stock_general.result');
-
         Route::get('/reports/stock-movement', [ReportController::class, 'stock_movement'])->name('reports.stock_movement');
         Route::post('report/stock-movement', [ReportController::class, 'stock_movement_result'])->name('reports.stock_movement.result');
+    });
 
+    Route::middleware('module:employees')->group(function () {
         Route::get('/reports/employee-account', [ReportController::class, 'employee_account'])->name('reports.employee_account');
         Route::post('report/employee-account', [ReportController::class, 'employee_account_result'])->name('reports.employee_account.result');
+    });
 
+    Route::middleware('module:reports')->group(function () {
         Route::get('report/complete', [ReportController::class, 'complete_report'])->name('reports.complete')->middleware('can:reports.complete');
         Route::match(['get', 'post'], 'report/complete-result', [ReportController::class, 'complete_report_result'])->name('reports.complete.result')->middleware('can:reports.complete');
     });
@@ -93,12 +109,14 @@ Route::group(['middleware' => 'auth'], function () {
         })->name('api.expense-users');
     });
 
-    Route::middleware('module:reports')->group(function () {
+    Route::middleware('module:expenses')->group(function () {
         Route::get('/reports/expenses', [ReportController::class, 'expense_list'])->name('reports.expense_list');
         Route::post('report/expenses', [ReportController::class, 'expense_list_result'])->name('reports.expense_list.result');
         Route::get('/reports/expenses-summary', [ReportController::class, 'expense_summary'])->name('reports.expense_summary');
         Route::post('report/expenses-summary', [ReportController::class, 'expense_summary_result'])->name('reports.expense_summary.result');
+    });
 
+    Route::middleware('module:stations')->group(function () {
         Route::get('/reports/stations-summary', [StationSummaryReportController::class, 'index'])->name('reports.stations_summary')->middleware('can:reports.stations_summary');
         Route::match(['get', 'post'], 'report/stations-summary', [StationSummaryReportController::class, 'result'])->name('reports.stations_summary.result')->middleware('can:reports.stations_summary');
 
